@@ -1,0 +1,600 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniDoc AI — Editorial Document Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'off-white': '#F8F9FC',
+        'soft-lavender': '#E9D5FF',
+        'ice-blue': '#E0F2FE',
+        'indigo-border': '#C7D2FE',
+        'indigo-accent': '#4F46E5',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#004C76',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00659A',
+        'light-on-tertiary-container': '#BEDFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FC',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#F8F9FC',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes driftSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.04); }
+    }
+    @keyframes driftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 16px, 0) scale(1.03); }
+    }
+    @keyframes scanBeam {
+      0%, 100% { transform: translateY(0px); opacity: 0.75; }
+      50% { transform: translateY(52px); opacity: 1; }
+    }
+    .mesh-drift-a { animation: driftSlow 18s ease-in-out infinite; }
+    .mesh-drift-b { animation: driftReverse 22s ease-in-out infinite; }
+    .scan-beam { animation: scanBeam 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mesh-drift-a, .mesh-drift-b, .scan-beam { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-off-white text-light-on-background antialiased selection:bg-soft-lavender selection:text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Soft drifting lavender (#E9D5FF) and ice-blue (#E0F2FE) mesh gradients -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+      <div class="mesh-drift-a absolute -top-32 -left-24 w-[620px] h-[620px] rounded-full bg-soft-lavender/75 blur-3xl"></div>
+      <div class="mesh-drift-b absolute top-16 -right-24 w-[580px] h-[580px] rounded-full bg-ice-blue/85 blur-3xl"></div>
+      <div class="mesh-drift-a absolute bottom-0 left-1/3 w-[520px] h-[420px] rounded-full bg-soft-lavender/45 blur-3xl"></div>
+      <div class="mesh-drift-b absolute -bottom-24 right-1/4 w-[480px] h-[480px] rounded-full bg-ice-blue/65 blur-3xl"></div>
+    </div>
+
+    <!-- (1) Floating Glass Navbar -->
+    <header class="sticky top-4 z-40 mx-auto max-w-6xl px-gutter-md pt-gutter-md">
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-between gap-gutter-md rounded-full bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border px-gutter-xl py-gutter-sm shadow-sm">
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent rounded-full pr-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">OmniDoc</span>
+            <em data-design-text-token="title-md" class="font-display italic text-title-md text-light-primary">AI</em>
+          </span>
+        </a>
+
+        <!-- Nav Links -->
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#utilities" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Tools</a>
+          <a href="#ai-tools" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">AI Studio</a>
+          <a href="#office-suite" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Office Suite</a>
+        </div>
+
+        <!-- Cmd+K Search Pill -->
+        <form id="cmdk-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border focus-within:border-indigo-accent focus-within:ring-2 focus-within:ring-indigo-accent/20 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="cmdk-input" type="search" aria-label="Cmd+K Search" placeholder="Cmd+K Search" class="w-32 sm:w-40 bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Trigger Cmd+K Search" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">⌘K</span>
+          </button>
+        </form>
+      </nav>
+    </header>
+
+    <main id="top" class="mx-auto max-w-6xl px-gutter-md pb-section pt-gutter-xl">
+      <!-- (2) Hero Section with italic serif accent typography and floating document pills -->
+      <section aria-labelledby="hero-heading" class="relative py-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+        <!-- Floating Format Pills (PDF, DOCX, XLSX, PPTX, PNG) -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-format="PDF" type="button" class="format-pill -translate-y-1 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border text-light-on-surface shadow-sm hover:border-indigo-accent hover:-translate-y-1.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <span class="material-symbols-outlined text-body-lg text-light-error" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PDF</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-format="DOCX" type="button" class="format-pill translate-y-1 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border text-light-on-surface shadow-sm hover:border-indigo-accent hover:translate-y-0.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">description</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">DOCX</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-format="XLSX" type="button" class="format-pill -translate-y-1 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border text-light-on-surface shadow-sm hover:border-indigo-accent hover:-translate-y-1.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <span class="material-symbols-outlined text-body-lg text-light-tertiary" aria-hidden="true">table_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">XLSX</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-format="PPTX" type="button" class="format-pill translate-y-1 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border text-light-on-surface shadow-sm hover:border-indigo-accent hover:translate-y-0.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">slideshow</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PPTX</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-format="PNG" type="button" class="format-pill -translate-y-1 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border text-light-on-surface shadow-sm hover:border-indigo-accent hover:-translate-y-1.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">image</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PNG</span>
+          </button>
+        </div>
+
+        <!-- Editorial Headline: Crisp Sans-Serif with Italic Serif Accent -->
+        <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface max-w-3xl text-balance">
+          Transform any document, <em class="font-display italic text-light-primary">Intelligently.</em>
+        </h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+          An editorial workspace uniting cited AI comprehension, clean watermark restoration, and instant format conversion in one calm canvas.
+        </p>
+
+        <!-- Primary CTA + Quick Trust Readout -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-launch-tool="AI Summarizer" type="button" class="tool-trigger inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Drop File to Process</span>
+          </button>
+
+          <span id="privacy" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AES-256 · Auto-purged in 1h</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- (3) Asymmetric Bento Grid -->
+      <section id="ai-tools" aria-label="Document processing suite" class="mt-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Tier 1: Large Cards (AI Summarizer + Watermark Remover) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Large Card 1: AI Summarizer -->
+          <article data-tool-card data-tool-name="AI Summarizer" data-formats="PDF DOCX" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-6 h-full rounded-xl bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg hover:border-indigo-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-soft-lavender/70 border border-indigo-border text-light-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                    </span>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Summarizer</h2>
+                  </div>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Cited synthesis · Up to 600 pages</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border font-label text-label-sm text-light-primary">Flagship</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Distill dense contracts, research papers, and board decks into structured briefs with clickable page citations.
+              </p>
+
+              <!-- Frosted inner preview: mock document lines + glowing scan beam -->
+              <div class="relative overflow-hidden rounded-md bg-light-surface-container-low/85 border border-indigo-border/80 p-gutter-md flex flex-col gap-gutter-sm">
+                <div aria-hidden="true" class="scan-beam pointer-events-none absolute inset-x-0 top-3 h-7 bg-gradient-to-r from-soft-lavender/40 via-indigo-accent/25 to-ice-blue/40 border-y border-indigo-accent/50 blur-[1px]"></div>
+                <div class="relative flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Q4_Enterprise_Agreement.pdf</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">48 pages → 4 bullets</span>
+                </div>
+                <div class="relative flex flex-col gap-gutter-xs" aria-hidden="true">
+                  <div class="h-2 w-11/12 rounded-full bg-light-surface-container-highest"></div>
+                  <div class="h-2 w-9/12 rounded-full bg-light-surface-container-highest"></div>
+                  <div class="h-2 w-10/12 rounded-full bg-light-surface-container-highest"></div>
+                </div>
+                <div class="relative flex flex-col gap-gutter-xs pt-gutter-xs border-t border-indigo-border/50">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">• Renewal locks 60 days prior to term end <span class="font-label text-label-sm text-light-primary">[p. 12]</span></p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">• Data residency stays within EU-Central <span class="font-label text-label-sm text-light-primary">[p. 29]</span></p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-indigo-border/60">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PDF · DOCX · TXT</span>
+              <button data-launch-tool="AI Summarizer" type="button" class="tool-trigger inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Summarize PDF</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Large Card 2: AI Watermark Remover -->
+          <article data-tool-card data-tool-name="AI Watermark Remover" data-formats="PDF PPTX PNG" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-6 h-full rounded-xl bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg hover:border-indigo-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-ice-blue/80 border border-indigo-border text-light-tertiary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_fix_high</span>
+                    </span>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Watermark Remover</h2>
+                  </div>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Vector-safe restoration · Batch 25 files</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border font-label text-label-sm text-light-tertiary">Vision AI</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Lift diagonal draft stamps, tiled logos, and scan artifacts without blurring underlying serif or sans typography.
+              </p>
+
+              <!-- Clean Before / After Split Slider Graphic -->
+              <div class="relative rounded-md border border-indigo-border overflow-hidden grid grid-cols-2">
+                <div class="bg-light-surface-container/80 p-gutter-md flex flex-col justify-between gap-gutter-sm border-r border-indigo-accent">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Before</span>
+                  <div class="py-gutter-xs">
+                    <p data-design-text-token="body-md" class="font-display italic text-body-md text-light-on-surface-variant line-through decoration-light-error/50">CONFIDENTIAL DRAFT</p>
+                  </div>
+                </div>
+                <div class="bg-light-surface-container-lowest/95 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary text-right">After</span>
+                  <div class="py-gutter-xs">
+                    <p data-design-text-token="body-md" class="font-display text-body-md text-light-on-surface text-right">Clean vector page</p>
+                  </div>
+                </div>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 flex items-center justify-center">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary text-light-on-primary shadow-sm border border-light-surface-bright">
+                    <span class="material-symbols-outlined text-body-md">drag_indicator</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-indigo-border/60">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PDF · PNG · PPTX</span>
+              <button data-launch-tool="AI Watermark Remover" type="button" class="tool-trigger inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Remove Watermark</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Tier 2: Medium Cards (Universal Converter + Any-Language Translator) -->
+        <div id="converters" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Medium Card 1: Universal Converter -->
+          <article data-tool-card data-tool-name="Universal Converter" data-formats="PDF DOCX XLSX PPTX PNG" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-6 h-full rounded-xl bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md hover:border-indigo-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low border border-indigo-border text-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync_alt</span>
+                  </span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Universal Converter</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">42 formats</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Lossless round-trip conversion across PDF, Word, Excel, PowerPoint, and images while preserving layout fidelity.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm rounded-md bg-light-surface-container-low/80 border border-indigo-border/80 px-gutter-md py-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-indigo-border text-light-error">PDF</span>
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-indigo-border text-light-primary">Word</span>
+                <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-indigo-border text-light-tertiary">Image</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-indigo-border/60">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PDF ⇄ DOCX · PNG · PPTX</span>
+              <button data-launch-tool="Universal Converter" type="button" class="tool-trigger inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low border border-indigo-border text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Convert File</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Medium Card 2: Any-Language Translator -->
+          <article data-tool-card data-tool-name="Any-Language Translator" data-formats="PDF DOCX PPTX" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-6 h-full rounded-xl bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md hover:border-indigo-accent transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-soft-lavender/60 border border-indigo-border text-light-secondary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
+                  </span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Any-Language Translator</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">108 languages</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Translate full multi-column reports and slide decks in place with layout-locked formatting and glossary memory.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm rounded-md bg-light-surface-container-low/80 border border-indigo-border/80 px-gutter-md py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hello</span>
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary">नमस्ते</span>
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="body-md" class="font-display italic text-body-md text-light-on-surface">Bonjour</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-indigo-border/60">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">EN → HI · FR · JA · DE</span>
+              <button data-launch-tool="Any-Language Translator" type="button" class="tool-trigger inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low border border-indigo-border text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Translate Now</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Tier 3: 5 Compact Cards (Smart Compressor, PDF Merger, Image to PDF, Text to Word, Microsoft Office Suite) -->
+        <div id="utilities" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-lg items-stretch">
+          <!-- Compact 1: Smart Compressor -->
+          <button data-tool-card data-tool-name="Smart Compressor" data-formats="PDF" data-launch-tool="Smart Compressor" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" type="button" class="tool-trigger text-left h-full rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-md hover:border-indigo-accent hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <div class="flex items-center justify-between gap-gutter-xs w-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-ice-blue/80 border border-indigo-border text-light-tertiary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">compress</span>
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border font-label text-label-sm text-light-primary tabular-nums">8.4 MB → 1.2 MB</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Smart Compressor</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Shrink heavy PDFs for email without losing crispness.</p>
+            </div>
+          </button>
+
+          <!-- Compact 2: PDF Merger -->
+          <button data-tool-card data-tool-name="PDF Merger" data-formats="PDF" data-launch-tool="PDF Merger" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" type="button" class="tool-trigger text-left h-full rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-md hover:border-indigo-accent hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <div class="flex items-center justify-between w-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-soft-lavender/70 border border-indigo-border text-light-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">merge_type</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reorder</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PDF Merger</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Combine packets, reorder pages, and unify bookmarks.</p>
+            </div>
+          </button>
+
+          <!-- Compact 3: Image to PDF -->
+          <button data-tool-card data-tool-name="Image to PDF" data-formats="PDF PNG" data-launch-tool="Image to PDF" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" type="button" class="tool-trigger text-left h-full rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-md hover:border-indigo-accent hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <div class="flex items-center justify-between w-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-ice-blue/80 border border-indigo-border text-light-tertiary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_library</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OCR</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Image to PDF</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">Turn scans, receipts, and photos into searchable PDFs.</p>
+            </div>
+          </button>
+
+          <!-- Compact 4: Text to Word -->
+          <button data-tool-card data-tool-name="Text to Word" data-formats="DOCX" data-launch-tool="Text to Word" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" type="button" class="tool-trigger text-left h-full rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-md hover:border-indigo-accent hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <div class="flex items-center justify-between w-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low border border-indigo-border text-light-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">article</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">DOCX</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Text to Word</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Format Markdown and raw notes into styled Word files.</p>
+            </div>
+          </button>
+
+          <!-- Compact 5: Microsoft Office Suite -->
+          <button id="office-suite" data-tool-card data-tool-name="Microsoft Office Suite" data-formats="DOCX XLSX PPTX" data-launch-tool="Microsoft Office Suite" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" type="button" class="tool-trigger text-left h-full rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-md hover:border-indigo-accent hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+            <div class="flex items-center justify-between w-full">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-soft-lavender/70 border border-indigo-border text-light-secondary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">workspaces</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3-in-1</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Microsoft Office Suite</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Edit, inspect, and export DOCX, XLSX, and PPTX.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive Quick-Launch Modal (hidden by default) -->
+    <div id="tool-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-scrim/25 backdrop-blur-sm">
+      <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-md border border-indigo-border p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-md">
+          <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Summarizer</h2>
+          <button id="modal-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close tool dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-indigo-border text-light-on-surface hover:border-indigo-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="rounded-lg border border-dashed border-indigo-border bg-light-surface-container-low/70 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">cloud_upload</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Drop your PDF, DOCX, XLSX, or PPTX here</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Max 100 MB · Encrypted in transit</span>
+        </div>
+
+        <p id="modal-status" class="hidden rounded-md bg-light-surface-container-low border border-indigo-border px-gutter-md py-gutter-sm font-body text-body-md text-light-primary"></p>
+
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <button id="modal-sample" type="button" class="px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low border border-indigo-border font-label text-label-lg text-light-on-surface hover:border-indigo-accent transition-colors duration-state-change">
+            Run Sample File
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('cmdk-input');
+      const searchForm = document.getElementById('cmdk-form');
+      const toolCards = Array.from(document.querySelectorAll('[data-tool-card]'));
+      const formatPills = Array.from(document.querySelectorAll('.format-pill'));
+      const modal = document.getElementById('tool-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalClose = document.getElementById('modal-close');
+      const modalSample = document.getElementById('modal-sample');
+      const modalStatus = document.getElementById('modal-status');
+      let activeFormat = null;
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        toolCards.forEach((card) => {
+          const name = (card.getAttribute('data-tool-name') || '').toLowerCase();
+          const formats = (card.getAttribute('data-formats') || '').toLowerCase();
+          const matchesQuery = !q || name.includes(q) || formats.includes(q);
+          const matchesFormat = !activeFormat || formats.includes(activeFormat.toLowerCase());
+          if (matchesQuery && matchesFormat) {
+            card.classList.remove('opacity-35');
+          } else {
+            card.classList.add('opacity-35');
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+        if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+          modal.setAttribute('hidden', '');
+        }
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchInput.focus();
+      });
+
+      formatPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const fmt = pill.getAttribute('data-format');
+          activeFormat = activeFormat === fmt ? null : fmt;
+          formatPills.forEach((p) => {
+            const isActive = p.getAttribute('data-format') === activeFormat;
+            p.classList.toggle('ring-2', isActive);
+            p.classList.toggle('ring-indigo-accent', isActive);
+          });
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.tool-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const toolName = btn.getAttribute('data-launch-tool') || 'OmniDoc AI';
+          modalTitle.textContent = toolName;
+          modalStatus.classList.add('hidden');
+          modalStatus.textContent = '';
+          modal.removeAttribute('hidden');
+        });
+      });
+
+      modalClose.addEventListener('click', () => {
+        modal.setAttribute('hidden', '');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.setAttribute('hidden', '');
+      });
+
+      modalSample.addEventListener('click', () => {
+        modalStatus.textContent = `${modalTitle.textContent} completed on Q4_Enterprise_Agreement.pdf in 1.4s.`;
+        modalStatus.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniDoc AI — Active Tool Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'off-white': '#F8F9FC',
+        'soft-lavender': '#E9D5FF',
+        'ice-blue': '#E0F2FE',
+        'indigo-border': '#C7D2FE',
+        'indigo-accent': '#4F46E5',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#004C76',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00659A',
+        'light-on-tertiary-container': '#BEDFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FC',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#F8F9FC',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes driftSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.04); }
+    }
+    @keyframes driftReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 16px, 0) scale(1.03); }
+    }
+    .mesh-drift-a { animation: driftSlow 18s ease-in-out infinite; }
+    .mesh-drift-b { animation: driftReverse 22s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .mesh-drift-a, .mesh-drift-b { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-off-white text-light-on-background antialiased selection:bg-soft-lavender selection:text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Soft drifting lavender (#E9D5FF) and ice-blue (#E0F2FE) mesh gradients -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+      <div class="mesh-drift-a absolute -top-32 -left-24 w-[620px] h-[620px] rounded-full bg-soft-lavender/75 blur-3xl"></div>
+      <div class="mesh-drift-b absolute top-16 -right-24 w-[580px] h-[580px] rounded-full bg-ice-blue/85 blur-3xl"></div>
+      <div class="mesh-drift-a absolute bottom-0 left-1/3 w-[520px] h-[420px] rounded-full bg-soft-lavender/45 blur-3xl"></div>
+      <div class="mesh-drift-b absolute -bottom-24 right-1/4 w-[480px] h-[480px] rounded-full bg-ice-blue/65 blur-3xl"></div>
+    </div>
+
+    <!-- Floating Glass Top Navbar (shell parity with Dashboard) -->
+    <header class="sticky top-4 z-40 mx-auto max-w-6xl px-gutter-md pt-gutter-md">
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-between gap-gutter-md rounded-full bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border px-gutter-xl py-gutter-sm shadow-sm">
+        <a href="../omnidoc-dashboard/OmniDocDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent rounded-full pr-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">OmniDoc</span>
+            <em data-design-text-token="title-md" class="font-display italic text-title-md text-light-primary">AI</em>
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../omnidoc-dashboard/OmniDocDashboard.html#utilities" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Tools</a>
+          <a href="../omnidoc-dashboard/OmniDocDashboard.html#ai-tools" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">AI Studio</a>
+          <a href="../omnidoc-dashboard/OmniDocDashboard.html#office-suite" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Office Suite</a>
+        </div>
+
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border focus-within:border-indigo-accent focus-within:ring-2 focus-within:ring-indigo-accent/20 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input type="search" aria-label="Cmd+K Search" placeholder="Cmd+K Search" class="w-32 sm:w-40 bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Trigger Cmd+K Search" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">⌘K</span>
+          </button>
+        </form>
+      </nav>
+    </header>
+
+    <!-- Centered Glass Workspace Container -->
+    <main class="mx-auto max-w-6xl px-gutter-md pb-section pt-gutter-xl">
+      <section aria-label="Active Tool Workspace" class="rounded-xl bg-light-surface-container-lowest/75 backdrop-blur-md border border-indigo-border p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+        <!-- (1) Top Breadcrumb & Back Button -->
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-indigo-border/60">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../omnidoc-dashboard/OmniDocDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest/90 border border-indigo-border text-light-on-surface hover:border-indigo-accent hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Back</span>
+            </a>
+
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+              <a href="../omnidoc-dashboard/OmniDocDashboard.html" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">All Tools</a>
+              <span class="text-light-on-surface-variant" aria-hidden="true">/</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Smart Compressor &amp; AI Studio</span>
+            </nav>
+          </div>
+
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border text-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Encrypted Session</span>
+          </span>
+        </header>
+
+        <!-- Workspace Split: Left/Center Dropzone + Right Controls Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- (2) Left/Center Area: Magnetic Drag-and-Drop Zone with Soft Lavender Glow -->
+          <div class="lg:col-span-7 relative flex flex-col justify-between rounded-xl p-gutter-xl border-2 border-dashed border-indigo-accent/50 bg-light-surface-container-low/60 overflow-hidden">
+            <!-- Soft lavender ambient glow behind dropzone -->
+            <div aria-hidden="true" class="pointer-events-none absolute inset-8 rounded-full bg-soft-lavender/65 blur-3xl -z-0"></div>
+
+            <div class="relative z-10 flex flex-col items-center justify-center text-center gap-gutter-md py-gutter-xl">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container-lowest border border-indigo-border text-light-primary shadow-sm">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">cloud_upload</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+                  Drop your file, <em class="font-display italic text-light-primary">effortlessly.</em>
+                </h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Drag and drop PDF, DOCX, XLSX, PPTX, or PNG files here, or browse from your device.
+                </p>
+              </div>
+              <button id="browse-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-indigo-border text-light-primary hover:border-indigo-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse Local Files</span>
+              </button>
+            </div>
+
+            <!-- Uploaded File Preview Card ('report_final.pdf — 8.4 MB') -->
+            <div id="file-preview-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative z-10 rounded-lg bg-light-surface-container-lowest/90 backdrop-blur-md border border-indigo-border p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-soft-lavender/70 border border-indigo-border text-light-error">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">report_final.pdf — 8.4 MB</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">24 pages · Ready for processing</span>
+                </div>
+              </div>
+
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-indigo-border font-label text-label-sm text-light-primary">
+                Loaded
+              </span>
+            </div>
+          </div>
+
+          <!-- (3) Right Side Panel: Clean Tool Controls -->
+          <aside aria-label="Tool settings" class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest/85 backdrop-blur-md border border-indigo-border p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Output Configuration</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Tune compression quality, export format, and optional translation.
+                </p>
+              </header>
+
+              <!-- Quality / File Size Slider (10% to 95%) -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <label for="quality-slider" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Quality &amp; Size Target</label>
+                  <span id="quality-readout" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">75% · Est. 1.2 MB</span>
+                </div>
+                <input id="quality-slider" type="range" min="10" max="95" value="75" class="w-full accent-light-primary cursor-pointer">
+                <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                  <span data-design-text-token="label-sm">10% Max Shrink</span>
+                  <span data-design-text-token="label-sm">95% Lossless</span>
+                </div>
+              </div>
+
+              <!-- Target Format Selector Pills (PDF, DOCX, PNG, PPTX) -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Target Format</span>
+                <div class="grid grid-cols-4 gap-gutter-sm">
+                  <button data-format-option="PDF" aria-pressed="true" type="button" class="format-btn px-gutter-sm py-gutter-sm rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                    PDF
+                  </button>
+                  <button data-format-option="DOCX" aria-pressed="false" type="button" class="format-btn px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-indigo-border hover:border-indigo-accent font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                    DOCX
+                  </button>
+                  <button data-format-option="PNG" aria-pressed="false" type="button" class="format-btn px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-indigo-border hover:border-indigo-accent font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                    PNG
+                  </button>
+                  <button data-format-option="PPTX" aria-pressed="false" type="button" class="format-btn px-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-indigo-border hover:border-indigo-accent font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent">
+                    PPTX
+                  </button>
+                </div>
+              </div>
+
+              <!-- Target Language Dropdown for Translation -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="language-select" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Target Language (Optional)</label>
+                <select id="language-select" class="w-full rounded-md bg-light-surface-container-low border border-indigo-border px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20">
+                  <option value="original">Keep Original Language</option>
+                  <option value="es">Spanish (Español)</option>
+                  <option value="fr">French (Français)</option>
+                  <option value="hi">Hindi (हिन्दी)</option>
+                  <option value="ja">Japanese (日本語)</option>
+                  <option value="de">German (Deutsch)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-indigo-border/60">
+              <p id="process-status" class="hidden rounded-md bg-light-surface-container-low border border-indigo-border px-gutter-md py-gutter-sm font-body text-body-md text-light-primary"></p>
+              <!-- Prominent Indigo Gradient 'Process File' Button -->
+              <button id="process-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary shadow-sm hover:opacity-95 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-accent focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Process File</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('quality-slider');
+      const readout = document.getElementById('quality-readout');
+      const formatBtns = Array.from(document.querySelectorAll('.format-btn'));
+      const langSelect = document.getElementById('language-select');
+      const processBtn = document.getElementById('process-btn');
+      const processStatus = document.getElementById('process-status');
+      let selectedFormat = 'PDF';
+
+      slider.addEventListener('input', () => {
+        const val = Number(slider.value);
+        const estMb = (0.4 + (val / 100) * 1.1).toFixed(1);
+        readout.textContent = `${val}% · Est. ${estMb} MB`;
+      });
+
+      formatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedFormat = btn.getAttribute('data-format-option');
+          formatBtns.forEach((b) => {
+            const active = b.getAttribute('data-format-option') === selectedFormat;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-surface-container-low', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+            b.classList.toggle('border-indigo-border', !active);
+          });
+        });
+      });
+
+      processBtn.addEventListener('click', () => {
+        const langText = langSelect.options[langSelect.selectedIndex].text;
+        processStatus.textContent = `Processed report_final.pdf → ${selectedFormat} (${slider.value}% quality · ${langText}).`;
+        processStatus.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

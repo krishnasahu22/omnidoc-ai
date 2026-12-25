@@ -1,0 +1,18 @@
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.next-dev/
+frontend/.env.local
+frontend/tsconfig.tsbuildinfo
+
+# Backend
+.venv/
+backend/.venv/
+**/__pycache__/
+*.pyc
+backend/.env
+backend/feedback_submissions.json
+
+# OS / Misc
+.DS_Store
+*.log
